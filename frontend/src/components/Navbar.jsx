@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
-import { useLanguage } from "../i18n/LanguageContext";
+import { Link, useLocation } from "@/i18n/router";
+import { useLanguage, stripLang } from "../i18n/LanguageContext";
 import { useData } from "../i18n/useData";
 import logo from "../assets/logo.png";
 
@@ -151,7 +151,7 @@ function LanguageSwitcher({ compact = false }) {
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = stripLang(useLocation().pathname);
   const { ui, nav } = useData();
   const { language } = useLanguage();
 

@@ -18,39 +18,51 @@ import { Programmes } from "@/components/sections/Programmes";
 import { Events } from "@/components/sections/Events";
 import { Register } from "@/components/sections/Register";
 import { Faq } from "@/components/sections/Faq";
-import ResearchWorkshop from "@/components/sections/ResearchWorkshop"; // default export we created
+import ResearchWorkshop from "@/components/sections/ResearchWorkshop";
 import SchoolCollegeCollaboration from "@/pages/SchoolCollegeCollaboration";
 import CyclicSteamWorkshops from "./pages/CyclicSteamWorkshops";
 
+// Every page once. Each one gets an English address (/about)
+// and a Polish address (/pl/about) automatically.
+// New page? Add it here AND in src/seo.js AND in public/sitemap.xml.
+const PAGES = [
+  ["", <Home />],
+  ["about", <About />],
+  ["what-is-steam", <WhatIsSteam />],
+  ["why-steam", <WhySteamPage />],
+  ["programmes", <Programmes />],
+  ["thematic-workshops", <Events />],
+  ["research-workshop", <ResearchWorkshop />],
+  ["school-college-collaboration", <SchoolCollegeCollaboration />],
+  ["cyclic-steam-workshops", <CyclicSteamWorkshops />],
+  ["gallery", <Gallery />],
+  ["documents", <Documents />],
+  ["connect", <Connect />],
+  ["feedback", <Feedback />],
+  ["c", <Connect />],
+  ["register", <Register />],
+  ["faq", <Faq />],
+];
+
 function App() {
   return (
-    <LanguageProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <LanguageProvider>
         <ScrollToTop />
         <Seo />
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="about" element={<About />} />
-            <Route path="what-is-steam" element={<WhatIsSteam />} />
-            <Route path="why-steam" element={<WhySteamPage />} />
-            <Route path="programmes" element={<Programmes />} />
-            <Route path="thematic-workshops" element={<Events />} />
-            <Route path="research-workshop" element={<ResearchWorkshop />} />
-            <Route path="school-college-collaboration" element={<SchoolCollegeCollaboration />} />
-            <Route path="cyclic-steam-workshops" element={<CyclicSteamWorkshops />} />
-            <Route path="gallery" element={<Gallery />} />
-            <Route path="documents" element={<Documents />} />
-            <Route path="connect" element={<Connect />} />
-            <Route path="feedback" element={<Feedback />} />
-            <Route path="c" element={<Connect />} />
-            <Route path="register" element={<Register />} />
-            <Route path="faq" element={<Faq />} />
+            {PAGES.map(([p, el]) => (
+              <Route key={`en-${p}`} path={`/${p}`} element={el} />
+            ))}
+            {PAGES.map(([p, el]) => (
+              <Route key={`pl-${p}`} path={p ? `/pl/${p}` : "/pl"} element={el} />
+            ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
-      </BrowserRouter>
-    </LanguageProvider>
+      </LanguageProvider>
+    </BrowserRouter>
   );
 }
 

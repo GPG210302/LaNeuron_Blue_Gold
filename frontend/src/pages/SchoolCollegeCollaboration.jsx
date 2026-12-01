@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import { ArrowUpRight, Handshake } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { useLanguage } from "@/i18n/LanguageContext";

@@ -1,5 +1,5 @@
 import { motion, animate } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/i18n/router";
 import { useEffect, useRef, useState } from "react";
 import { Atom, Rocket, Sparkles, FlaskConical, ArrowRight, Languages } from "lucide-react";
 import { useData } from "../../i18n/useData";

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/i18n/router";
 import { CalendarDays, MapPin, GraduationCap, Users, Tag, AlertCircle, ArrowRight, RotateCw } from "lucide-react";
 import { Reveal } from "../Reveal";
 import { FlipCard } from "../FlipCard";

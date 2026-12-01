@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import {
   ArrowUpRight, Atom, Award, Beaker, CalendarDays, Clock, Cog, Cpu,
   Leaf, Lightbulb, MapPin, Rocket, Sparkles, Users, Utensils,

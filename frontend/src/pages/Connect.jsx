@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "@/i18n/router";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -547,7 +547,7 @@ const Connect = () => {
   /* The small QR code opens /CONNECT (uppercase keeps the code smaller):
      tidy the address to /connect */
   useEffect(() => {
-    if (location.pathname !== "/connect") {
+    if (location.pathname.endsWith("/c")) {
       navigate(`/connect${location.search}`, { replace: true });
     }
   }, [location.pathname, location.search, navigate]);

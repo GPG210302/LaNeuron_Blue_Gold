@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useLanguage, stripLang, localizePath } from "../i18n/LanguageContext";
 import { SEO } from "../seo";
 
 const SITE_URL = "https://laneuron.org";
@@ -16,14 +16,13 @@ function setMeta(attr, key, content) {
   el.setAttribute("content", content);
 }
 
-function setLink(rel, href) {
-  let el = document.head.querySelector(`link[rel="${rel}"]`);
+function setLink(selector, attrs) {
+  let el = document.head.querySelector(selector);
   if (!el) {
     el = document.createElement("link");
-    el.setAttribute("rel", rel);
     document.head.appendChild(el);
   }
-  el.setAttribute("href", href);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
 }
 
 export function Seo() {
@@ -31,15 +30,23 @@ export function Seo() {
   const { language } = useLanguage();
 
   useEffect(() => {
-    const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : "/";
+    const base = stripLang(pathname);
+    const path = base.length > 1 ? base.replace(/\/$/, "") : "/";
     const page = SEO[path] || SEO["/"];
     const text = page[language] || page.en;
-    const url = SITE_URL + (page.canonical || path);
+
+    const canonicalPath = page.canonical || path;
+    const enUrl = SITE_URL + canonicalPath;
+    const plUrl = SITE_URL + localizePath(canonicalPath, "pl");
+    const url = language === "pl" ? plUrl : enUrl;
 
     document.title = text.title;
     setMeta("name", "description", text.description);
     setMeta("name", "robots", page.noindex ? "noindex, follow" : "index, follow");
-    setLink("canonical", url);
+    setLink('link[rel="canonical"]', { rel: "canonical", href: url });
+    setLink('link[rel="alternate"][hreflang="en"]', { rel: "alternate", hreflang: "en", href: enUrl });
+    setLink('link[rel="alternate"][hreflang="pl"]', { rel: "alternate", hreflang: "pl", href: plUrl });
+    setLink('link[rel="alternate"][hreflang="x-default"]', { rel: "alternate", hreflang: "x-default", href: enUrl });
 
     setMeta("property", "og:type", "website");
     setMeta("property", "og:site_name", "La Neuron – STEAM Academy");

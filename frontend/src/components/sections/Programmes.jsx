@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/i18n/router";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHeading } from "../Reveal";
 import { useData } from "../../i18n/useData";

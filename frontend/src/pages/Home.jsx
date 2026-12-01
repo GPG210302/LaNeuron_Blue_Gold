@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Quote, Star, ArrowUpRight, Facebook, Instagram, Linkedin } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";

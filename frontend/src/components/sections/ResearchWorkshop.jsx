@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/i18n/router";
 import {
   AlertCircle, ArrowRight, CalendarDays, CheckCircle2, Clock, FileText,
   Globe, GraduationCap, Loader2, MapPin, Microscope, Send, Sparkles,
