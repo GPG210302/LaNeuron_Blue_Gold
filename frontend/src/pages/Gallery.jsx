@@ -124,6 +124,7 @@ const Gallery = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
+              as="h1"
               overline={pageText.overline}
               title={pageText.title}
               sub={pageText.sub}

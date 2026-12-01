@@ -17,6 +17,7 @@ export const Programmes = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <Reveal>
           <SectionHeading
+            as="h1"
             overline="What we offer"
             title="Our STEAM Programmes"
             sub="Three ways for your child to learn, build, and grow — from daily workshops to one-to-one cognitive support."

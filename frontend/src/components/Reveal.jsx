@@ -100,6 +100,7 @@ export const SectionHeading = ({
   overline,
   title,
   sub,
+  as: Tag = "h2",
   center = true,
   titleVariant = "fadeUp",
   animateWords = true,
@@ -136,7 +137,7 @@ export const SectionHeading = ({
         </Reveal>
       )}
 
-      <h2
+      <Tag
         className={`mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight ${titleClassName}`}
         style={titleStyle}
       >
@@ -164,7 +165,7 @@ export const SectionHeading = ({
             {title}
           </Reveal>
         )}
-      </h2>
+      </Tag>
 
       {sub && (
         <Reveal variant="blurIn" delay={overline ? 0.25 : 0.15}>

@@ -16,7 +16,7 @@ export const Faq = () => {
               are short UI labels. If you want them translated, add faq.overline and
               faq.sectionTitle keys to en.js / pl.js. For now they use static values
               since they weren't in the original data.js. */}
-          <SectionHeading overline="Good to know" title="Frequently Asked Questions" />
+          <SectionHeading as="h1" overline="Good to know" title="Frequently Asked Questions" />
         </Reveal>
 
         <div className="mt-12 space-y-3">
