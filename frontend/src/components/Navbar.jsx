@@ -152,8 +152,9 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = stripLang(useLocation().pathname);
-  const { ui, nav } = useData();
-  const { language } = useLanguage();
+  const { ui } = useData();
+  const { language, t } = useLanguage();
+  const nav = t("nav");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);

@@ -7,10 +7,10 @@ import logo from "../../assets/logo.png";
 
 export const Footer = () => {
   const data = useData();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const isPolish = language === "pl";
 
-  const nav = data?.nav || {};
+  const nav = t("nav") || {};
   const footer = data?.footer || {};
 
   const footerLinks = [
