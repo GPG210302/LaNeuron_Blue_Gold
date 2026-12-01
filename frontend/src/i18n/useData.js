@@ -9,7 +9,7 @@
  * HOW TO UPDATE CONTENT IN THE FUTURE:
  *   - Edit the English text in data.js  AND  the matching key in i18n/en.js
  *   - Edit the Polish text in i18n/pl.js
- *   - Both language versions will update automatically.
+ *   - Both language versions will update automatically.GG
  */
 
 import { useLanguage } from "./LanguageContext";
