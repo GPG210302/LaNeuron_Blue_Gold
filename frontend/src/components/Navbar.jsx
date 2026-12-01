@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext";
 import { useData } from "../i18n/useData";
 import logo from "../assets/logo.png";
@@ -34,13 +34,28 @@ function useScramble() {
   }, []);
 }
 
-function ScrambleButton({ label, onClick, className, "data-testid": testId }) {
+function ScrambleButton({ label, onClick, className, to, "data-testid": testId }) {
   const ref = useRef(null);
   const scramble = useScramble();
 
   const handleMouseEnter = () => {
     if (ref.current) scramble(ref.current, label);
   };
+
+  if (to) {
+    return (
+      <Link
+        ref={ref}
+        to={to}
+        data-testid={testId}
+        onClick={onClick}
+        onMouseEnter={handleMouseEnter}
+        className={className}
+      >
+        {label}
+      </Link>
+    );
+  }
 
   return (
     <button
@@ -136,7 +151,6 @@ function LanguageSwitcher({ compact = false }) {
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const { ui, nav } = useData();
   const { language } = useLanguage();
@@ -163,11 +177,6 @@ export const Navbar = () => {
     ];
   }, [nav, language]);
 
-  const goTo = (path) => {
-    setOpen(false);
-    navigate(path);
-  };
-
   const isActive = (path) => {
     if (path === "/") return pathname === "/";
     return pathname === path || pathname.startsWith(`${path}/`);
@@ -185,8 +194,9 @@ export const Navbar = () => {
           big ? "h-28 sm:h-[220px]" : "h-20"
         }`}
       >
-        <button
-          onClick={() => goTo("/")}
+        <Link
+          to="/"
+          onClick={() => setOpen(false)}
           data-testid="logo"
           className="flex items-center shrink-0"
         >
@@ -197,7 +207,7 @@ export const Navbar = () => {
               big ? "h-24 sm:h-[200px]" : "h-12 sm:h-16"
             }`}
           />
-        </button>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-0.5 ml-4">
           {topNav.map((n) => {
@@ -207,7 +217,7 @@ export const Navbar = () => {
                 key={n.path}
                 label={n.label}
                 data-testid={`nav-${slug(n.path)}`}
-                onClick={() => goTo(n.path)}
+                to={n.path} onClick={() => setOpen(false)}
                 className={`px-3 py-2 text-sm font-bold rounded-full transition-colors font-mono tracking-wide whitespace-nowrap ${
                   active
                     ? "bg-[#1B2A63] text-white"
@@ -223,7 +233,7 @@ export const Navbar = () => {
           <ScrambleButton
             label={ui?.enquireNow || "Enquire Now"}
             data-testid="nav-register-btn"
-            onClick={() => goTo("/register")}
+            to="/register" onClick={() => setOpen(false)}
             className="ln-btn ln-btn-enquire !px-5 !py-2.5 !text-sm font-mono tracking-wide whitespace-nowrap"
           />
         </div>
@@ -255,7 +265,7 @@ export const Navbar = () => {
                 <ScrambleButton
                   key={n.path}
                   label={n.label}
-                  onClick={() => goTo(n.path)}
+                  to={n.path} onClick={() => setOpen(false)}
                   className={`text-left px-3 py-3 font-bold rounded-xl font-mono tracking-wide ${
                     isActive(n.path)
                       ? "bg-[#1B2A63] text-white"
@@ -265,7 +275,7 @@ export const Navbar = () => {
               ))}
               <ScrambleButton
                 label={ui?.enquireNow || "Enquire Now"}
-                onClick={() => goTo("/register")}
+                to="/register" onClick={() => setOpen(false)}
                 className="ln-btn ln-btn-enquire mt-2 font-mono tracking-wide"
               />
             </div>

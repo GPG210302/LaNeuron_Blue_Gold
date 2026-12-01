@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import { SITE } from "../../data";
 import { useData } from "../../i18n/useData";
@@ -6,7 +6,6 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import logo from "../../assets/logo.png";
 
 export const Footer = () => {
-  const navigate = useNavigate();
   const data = useData();
   const { language } = useLanguage();
   const isPolish = language === "pl";
@@ -91,13 +90,12 @@ export const Footer = () => {
                 {isPolish ? "Napisz na WhatsApp" : "WhatsApp us"}
               </a>
 
-              <button
-                type="button"
-                onClick={() => navigate("/connect")}
+              <Link
+                to="/connect"
                 className="inline-flex items-center gap-2 rounded-full border border-[#E0B33C]/60 px-4 py-2 text-sm font-bold text-[#E0B33C] transition hover:-translate-y-0.5 hover:bg-[#E0B33C] hover:text-[#0F172A]"
               >
                 {isPolish ? "Wszystkie kontakty" : "All ways to connect"} →
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -109,13 +107,12 @@ export const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.map((item) => (
                 <li key={item.path}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(item.path)}
+                  <Link
+                    to={item.path}
                     className="text-white/60 hover:text-white transition-colors text-sm"
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -150,13 +147,12 @@ export const Footer = () => {
               </li>
             </ul>
 
-            <button
-              type="button"
-              onClick={() => navigate("/register")}
+            <Link
+              to="/register"
               className="ln-btn ln-btn-primary mt-5 !px-5 !py-2.5 !text-sm"
             >
               {footer.enquireBtn || "Enquire Now"}
-            </button>
+            </Link>
           </div>
         </div>
 
