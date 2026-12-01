@@ -64,7 +64,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "craco build && node scripts/prerender-head.mjs",
     "test": "vitest",
     "deploy": "yarn run build && wrangler deploy",
     "preview": "yarn run build && wrangler dev",
