@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Children } from "react";
 
@@ -149,15 +150,17 @@ export const SectionHeading = ({
             viewport={VIEWPORT}
           >
             {words.map((word, i) => (
-              <motion.span
-                key={i}
-                className={`inline-block mr-[0.25em] last:mr-0 ${titleClassName}`}
-                style={titleStyle}
-                custom={i}
-                variants={wordVariants}
-              >
-                {word}
-              </motion.span>
+              <Fragment key={i}>
+                <motion.span
+                  className={`inline-block ${titleClassName}`}
+                  style={titleStyle}
+                  custom={i}
+                  variants={wordVariants}
+                >
+                  {word}
+                </motion.span>
+                {i < words.length - 1 && " "}
+              </Fragment>
             ))}
           </motion.span>
         ) : (
