@@ -2,7 +2,8 @@ import { Link } from "@/i18n/router";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import { SITE } from "../../data";
 import { useData } from "../../i18n/useData";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useLanguage, stripLang, localizePath } from "../../i18n/LanguageContext";
+import { Link as PlainLink, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 export const Footer = () => {
@@ -12,15 +13,23 @@ export const Footer = () => {
 
   const nav = t("nav") || {};
   const footer = data?.footer || {};
+  const basePath = stripLang(useLocation().pathname);
+  const L = (en, pl) => (isPolish ? pl : en);
 
   const footerLinks = [
-    { label: nav.home || "Home", path: "/" },
-    { label: nav.about || "About", path: "/about" },
-    { label: nav.steam || "STEAM", path: "/what-is-steam" },
-    { label: nav.workshops || "Workshops", path: "/programmes" },
-    { label: nav.gallery || "Gallery", path: "/gallery" },
-    { label: nav.documents || "Documents", path: "/documents" },
-    { label: nav.connect || (isPolish ? "Kontakt" : "Connect"), path: "/connect" },
+    { label: nav.home || L("Home", "Strona główna"), path: "/" },
+    { label: nav.about || L("About", "O nas"), path: "/about" },
+    { label: L("All workshops", "Wszystkie warsztaty"), path: "/programmes" },
+    { label: L("Cyclic STEAM Workshops", "Cykliczne warsztaty STEAM"), path: "/cyclic-steam-workshops" },
+    { label: L("Thematic Workshops", "Warsztaty tematyczne"), path: "/thematic-workshops" },
+    { label: L("Young Scientist Research Workshop", "Warsztat badawczy Młody Naukowiec"), path: "/research-workshop" },
+    { label: L("School & College Collaboration", "Współpraca ze szkołami"), path: "/school-college-collaboration" },
+    { label: L("What is STEAM?", "Czym jest STEAM?"), path: "/what-is-steam" },
+    { label: L("Why STEAM matters", "Dlaczego STEAM?"), path: "/why-steam" },
+    { label: L("FAQ for parents", "Pytania rodziców (FAQ)"), path: "/faq" },
+    { label: nav.gallery || L("Gallery", "Galeria"), path: "/gallery" },
+    { label: nav.documents || L("Documents", "Dokumenty"), path: "/documents" },
+    { label: nav.connect || L("Connect", "Kontakt"), path: "/connect" },
   ];
 
   return (
@@ -104,7 +113,7 @@ export const Footer = () => {
               {footer.exploreTitle || "Explore"}
             </h4>
 
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-y-2 gap-x-6">
               {footerLinks.map((item) => (
                 <li key={item.path}>
                   <Link
@@ -170,6 +179,26 @@ export const Footer = () => {
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center md:items-center justify-between gap-3 text-center md:text-left">
           <p className="text-xs text-white/50">
             © 2026 {SITE.brand}. {footer.copyright}
+          </p>
+
+          <p className="text-xs text-white/60 flex items-center gap-2">
+            <PlainLink
+              to={localizePath(basePath, "en")}
+              hrefLang="en"
+              lang="en"
+              className={isPolish ? "hover:text-white" : "text-white font-bold"}
+            >
+              🇬🇧 English
+            </PlainLink>
+            <span aria-hidden="true">·</span>
+            <PlainLink
+              to={localizePath(basePath, "pl")}
+              hrefLang="pl"
+              lang="pl"
+              className={isPolish ? "text-white font-bold" : "hover:text-white"}
+            >
+              🇵🇱 Polski
+            </PlainLink>
           </p>
 
           <p className="text-xs text-white/45 md:text-right">
