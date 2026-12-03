@@ -3,7 +3,7 @@ import { Reveal, SectionHeading } from "../Reveal";
 import { FlipCard } from "../FlipCard";
 import { useData } from "../../i18n/useData";
 
-export const WhySteam = () => {
+export const WhySteam = ({ headingAs = "h1" }) => {
   const { why, whySteamI18n } = useData();
 
   return (
@@ -11,7 +11,7 @@ export const WhySteam = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            as="h1"
+            as={headingAs}
             overline={whySteamI18n.overline}
             title={whySteamI18n.title}
             sub={whySteamI18n.sub}

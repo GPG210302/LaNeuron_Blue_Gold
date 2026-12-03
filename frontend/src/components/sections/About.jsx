@@ -35,9 +35,9 @@ export const About = () => {
         {/* Content */}
         <div className="lg:col-span-3">
           <Reveal>
-            <span className="ln-overline">{educator.overline}</span>
+            <h1 className="ln-overline">{educator.overline}</h1>
             {/* Name is always English — proper noun */}
-            <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">{EDUCATOR.name}</h1>
+            <h2 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">{EDUCATOR.name}</h2>
             <p className="mt-1 text-base font-semibold text-[#1B2A63]">{EDUCATOR.role}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {educator.tags.map((tag) => (

@@ -333,7 +333,7 @@ export const WhatIsSteam = () => {
           <div className="max-w-5xl mx-auto px-6 lg:px-8">
             <Reveal>
               <SectionHeading
-                as="h1"
+                as="h2"
                 overline={whatIsSteamI18n.s2Overline}
                 title={whatIsSteamI18n.s2Title}
                 sub={whatIsSteamI18n.s2Sub}
@@ -353,7 +353,7 @@ export const WhatIsSteam = () => {
             <div className="grid lg:grid-cols-2 gap-14 items-start">
               <div>
                 <Reveal>
-                  <SectionHeading as="h1" overline={whatIsSteamI18n.s3Overline} title={whatIsSteamI18n.s3Title} center={false} />
+                  <SectionHeading as="h2" overline={whatIsSteamI18n.s3Overline} title={whatIsSteamI18n.s3Title} center={false} />
                 </Reveal>
                 <Reveal delay={0.1} variant="blurIn">
                   <p className="mt-5 text-[#475569] leading-relaxed">
@@ -401,7 +401,7 @@ export const WhatIsSteam = () => {
           <div className="max-w-6xl mx-auto px-6 lg:px-8">
             <Reveal>
               <SectionHeading
-                as="h1"
+                as="h2"
                 overline={whatIsSteamI18n.s4Overline}
                 title={whatIsSteamI18n.s4Title}
                 sub={whatIsSteamI18n.s4Sub}
@@ -420,7 +420,7 @@ export const WhatIsSteam = () => {
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
             <Reveal>
               <SectionHeading
-                as="h1"
+                as="h2"
                 overline={whatIsSteamI18n.s5Overline}
                 title={whatIsSteamI18n.s5Title}
                 sub={whatIsSteamI18n.s5Sub}
@@ -433,7 +433,7 @@ export const WhatIsSteam = () => {
             </div>
           </div>
         </section>
-        <WhySteam />
+        <WhySteam headingAs="h2" />
         <Approach />
       </div>
     </div>

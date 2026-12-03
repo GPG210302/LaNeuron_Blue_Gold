@@ -722,7 +722,7 @@ export const en = {
 
   register: {
     overline: "Register / Enquiry",
-    heading: "Reserve Your Child Spot",
+    heading: "Reserve Your Child's Spot",
     subtext:
       "Spots are limited to a maximum of 10 children to ensure every child receives personal attention. Submit the form and you will receive a response within 24 hours.",
     promises: [

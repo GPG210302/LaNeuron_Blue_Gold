@@ -17,7 +17,7 @@ export const Events = () => {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
               <span className="ln-overline">{events.overline}</span>
-              <h2 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">{events.heading}</h2>
+              <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">{events.heading}</h1>
             </div>
             <span className="ln-tag !bg-[#E0B33C] !text-[#1B2A63] !border-[#1B2A63] !text-sm !px-4 !py-2">
               {events.tag}
