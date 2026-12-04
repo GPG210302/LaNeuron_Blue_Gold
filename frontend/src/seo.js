@@ -23,21 +23,21 @@ export const SEO = {
   },
   "/programmes": {
     en: {
-      title: "Our Workshops: Cyclic, Thematic & Research | La Neuron",
+      title: "All Workshops – Cyclic, Thematic & Research | La Neuron",
       description: "Compare La Neuron's workshops: weekly after-school STEAM classes, themed science labs, school collaborations and a research workshop for teens.",
     },
     pl: {
-      title: "Nasze warsztaty: cykliczne, tematyczne i badawcze | La Neuron",
+      title: "Wszystkie warsztaty STEAM – oferta | La Neuron",
       description: "Porównaj warsztaty La Neuron: cotygodniowe zajęcia STEAM po szkole, tematyczne laboratoria naukowe, współpracę ze szkołami i warsztat badawczy dla nastolatków.",
     },
   },
   "/cyclic-steam-workshops": {
     en: {
-      title: "After-School STEAM Classes in English, Kraków | La Neuron",
+      title: "Cyclic STEAM Classes in English – Kraków | La Neuron",
       description: "Weekly STEAM workshops in English for children aged 3–14 in Kraków. Up to 10 children per group, 15-week modules and a certificate at the end.",
     },
     pl: {
-      title: "Zajęcia STEAM po angielsku po szkole – Kraków | La Neuron",
+      title: "Cykliczne zajęcia STEAM po angielsku – Kraków | La Neuron",
       description: "Cotygodniowe warsztaty STEAM po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Do 10 dzieci w grupie, 15-tygodniowe moduły i certyfikat na zakończenie.",
     },
   },
@@ -63,11 +63,11 @@ export const SEO = {
   },
   "/school-college-collaboration": {
     en: {
-      title: "STEAM Workshops for Schools in Kraków | La Neuron",
+      title: "Schools & Colleges – STEAM Workshops, Kraków | La Neuron",
       description: "La Neuron runs hands-on STEAM workshops in English with schools and colleges in Kraków, as one-off events or regular sessions.",
     },
     pl: {
-      title: "Warsztaty STEAM dla szkół w Krakowie | La Neuron",
+      title: "Dla szkół – warsztaty STEAM w Krakowie | La Neuron",
       description: "La Neuron prowadzi praktyczne warsztaty STEAM po angielsku we współpracy ze szkołami i uczelniami w Krakowie – jednorazowo lub regularnie.",
     },
   },
@@ -93,41 +93,41 @@ export const SEO = {
   },
   "/faq": {
     en: {
-      title: "STEAM Workshop FAQ for Parents | La Neuron Kraków",
+      title: "FAQ for Parents – STEAM Workshops Kraków | La Neuron",
       description: "Answers to parents' common questions about La Neuron's STEAM workshops in Kraków: ages, language, group sizes, schedules and how to enrol.",
     },
     pl: {
-      title: "Najczęstsze pytania rodziców o warsztaty STEAM | La Neuron",
+      title: "FAQ dla rodziców – warsztaty STEAM Kraków | La Neuron",
       description: "Odpowiedzi na najczęstsze pytania rodziców o warsztaty STEAM w La Neuron w Krakowie: wiek, język, wielkość grup, terminy i zapisy.",
     },
   },
   "/gallery": {
     en: {
-      title: "Workshop Photos | La Neuron STEAM Academy, Kraków",
+      title: "Gallery – STEAM Workshop Photos, Kraków | La Neuron",
       description: "See children experimenting, building and exploring at La Neuron's STEAM workshops in Kraków – photos from our labs, outdoor discovery and events.",
     },
     pl: {
-      title: "Zdjęcia z warsztatów | La Neuron, akademia STEAM w Krakowie",
+      title: "Galeria – zdjęcia z warsztatów STEAM | La Neuron",
       description: "Zobacz, jak dzieci eksperymentują, budują i odkrywają podczas warsztatów STEAM w La Neuron w Krakowie – zdjęcia z laboratoriów, zajęć w plenerze i wydarzeń.",
     },
   },
   "/documents": {
     en: {
-      title: "Parent Information & Documents | La Neuron",
+      title: "Documents & Parent Info | La Neuron",
       description: "Rules, privacy policy, child protection standards and enrolment forms for La Neuron STEAM workshops, in English and Polish.",
     },
     pl: {
-      title: "Informacje i dokumenty dla rodziców | La Neuron",
+      title: "Dokumenty i informacje dla rodziców | La Neuron",
       description: "Regulamin, polityka prywatności, standardy ochrony dzieci i formularze zapisów na warsztaty STEAM w La Neuron – po polsku i angielsku.",
     },
   },
   "/register": {
     en: {
-      title: "Enquire About STEAM Workshops in Kraków | La Neuron",
+      title: "Enquire & Register – STEAM Workshops Kraków | La Neuron",
       description: "Send an enquiry about La Neuron's STEAM workshops for children aged 3–14 in Kraków. We'll reply with available groups, times and fees.",
     },
     pl: {
-      title: "Zapytaj o warsztaty STEAM w Krakowie | La Neuron",
+      title: "Zapisy i zapytania – warsztaty STEAM Kraków | La Neuron",
       description: "Wyślij zapytanie o warsztaty STEAM w La Neuron dla dzieci w wieku 3–14 lat w Krakowie. Odpowiemy, podając dostępne grupy, terminy i ceny.",
     },
   },
