@@ -64,9 +64,27 @@ async function main() {
   }
 
   await new Promise((r) => server.listen(PORT, r));
+    // On the Mac: puppeteer's normal Chrome.
+  // On Cloudflare's Linux build server: a self-contained Chrome that brings
+  // its own system libraries (the normal one fails with "libatk… missing").
+  let launchOptions = { headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] };
+  if (process.platform === "linux") {
+    try {
+      const chromium = (await import("@sparticuz/chromium")).default;
+      launchOptions = {
+        headless: true,
+        args: chromium.args,
+        executablePath: await chromium.executablePath(),
+      };
+      console.log("Prerender: using @sparticuz/chromium on Linux");
+    } catch (e) {
+      console.warn("Prerender: @sparticuz/chromium not available – trying normal Chrome. " + e.message);
+    }
+  }
+
   let browser;
   try {
-    browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
+    browser = await puppeteer.launch(launchOptions);
   } catch (e) {
     console.warn("Prerender: Chrome could not start – skipped (site still works).\n  " + e.message);
     server.close();

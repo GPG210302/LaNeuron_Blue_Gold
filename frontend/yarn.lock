@@ -3096,6 +3096,13 @@
   dependencies:
     "@sinonjs/commons" "^1.7.0"
 
+"@sparticuz/chromium@^158.0.0":
+  version "158.0.0"
+  resolved "https://registry.yarnpkg.com/@sparticuz/chromium/-/chromium-158.0.0.tgz#af9738b73b57faf9dfecf15d02de4289d75c750d"
+  integrity sha512-Rm/Jg2u7SVYAz/GTqAg4IqGoa1VDZEuqW8OPIe92T/vUa32r+Y5nIM7MnkFIXmjkBBEj/4OezoUnU+rsLxYz/g==
+  dependencies:
+    modern-tar "^0.8.6"
+
 "@speed-highlight/core@^1.2.7":
   version "1.2.15"
   resolved "https://registry.npmjs.org/@speed-highlight/core/-/core-1.2.15.tgz"
