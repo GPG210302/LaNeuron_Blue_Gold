@@ -209,7 +209,8 @@ const Gallery = () => {
                   alt={item.title}
                   className="w-full h-auto block pointer-events-none select-none"
                   draggable={false}
-                  loading="lazy"
+                  loading="lazy" 
+                  decoding="async"
                 />
 
                 {/* Dark gradient on hover */}

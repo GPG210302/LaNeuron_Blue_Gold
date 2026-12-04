@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BUILD = path.join(here, "..", "build");
 const SITE_URL = "https://laneuron.org";
-const OG_IMAGE = `${SITE_URL}/logo.png`;
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 // Read the page list from src/seo.js — the same file the app uses.
 // (Keep the line "export const SEO = {" in that file exactly as it is.)
@@ -39,6 +39,8 @@ function headTags({ title, description, url, enUrl, plUrl, noindex, lang }) {
     `<meta property="og:description" content="${esc(description)}">`,
     url ? `<meta property="og:url" content="${url}">` : "",
     `<meta property="og:image" content="${OG_IMAGE}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
     `<meta property="og:locale" content="${lang === "pl" ? "pl_PL" : "en_GB"}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].join("");

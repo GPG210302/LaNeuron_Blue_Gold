@@ -36,7 +36,7 @@ export const Programmes = () => {
               data-testid={`programme-card-${i}`}
             >
               <div className="relative h-48 overflow-hidden border-b-2 border-[#0F172A]">
-                <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110" />
+                <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110" loading="lazy" decoding="async" />
                 <span
                   className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold border-2 border-[#0F172A] transition-transform duration-300 group-hover:scale-105"
                   style={{ background: p.tint, color: p.color }}

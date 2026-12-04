@@ -2,3 +2,12 @@
 /contact.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: inline; filename="La-Neuron.vcf"
+
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/gallery/*
+  Cache-Control: public, max-age=604800
+
+/brand/*
+  Cache-Control: public, max-age=604800

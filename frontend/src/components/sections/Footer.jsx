@@ -4,7 +4,7 @@ import { SITE } from "../../data";
 import { useData } from "../../i18n/useData";
 import { useLanguage, stripLang, localizePath } from "../../i18n/LanguageContext";
 import { Link as PlainLink, useLocation } from "react-router-dom";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo-header.webp";
 
 export const Footer = () => {
   const data = useData();
@@ -38,7 +38,7 @@ export const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-2">
             <div className="inline-flex bg-white rounded-2xl p-3 border-2 border-white/15">
-              <img src={logo} alt="La Neuron – STEAM Academy" className="h-16 w-auto" />
+              <img src={logo} alt="La Neuron – STEAM Academy" className="h-16 w-auto" loading="lazy" decoding="async" />
             </div>
 
             <p className="mt-4 text-white/60 max-w-md leading-relaxed">
@@ -85,7 +85,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0F172A] transition hover:-translate-y-0.5"
               >
-                <img src="/brand/google.png" alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
+                <img src="/brand/google-64.png" alt="" aria-hidden="true" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                 {isPolish ? "Oceń nas w Google" : "Review us on Google"}
               </a>
 
@@ -95,7 +95,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/20"
               >
-                <img src="/brand/whatsapp.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
+                <img src="/brand/whatsapp.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                 {isPolish ? "Napisz na WhatsApp" : "WhatsApp us"}
               </a>
 

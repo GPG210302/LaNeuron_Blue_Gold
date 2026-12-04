@@ -53,7 +53,7 @@ const CONTACT = {
  * (.png also works — just change the extension here.)
  */
 const BRAND_LOGOS = {
-  google: "/brand/google.png",
+  google: "/brand/google-64.png",
   instagram: "/brand/instagram.png",
   facebook: "/brand/facebook.svg",
   linkedin: "/brand/linkedin.svg",

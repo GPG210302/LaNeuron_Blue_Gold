@@ -4,7 +4,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "@/i18n/router";
 import { useLanguage, stripLang } from "../i18n/LanguageContext";
 import { useData } from "../i18n/useData";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo-header.webp";
 
 const slug = (path) =>
   path === "/" ? "home" : path.replace(/\s+/g, "-").slice(1).toLowerCase();
