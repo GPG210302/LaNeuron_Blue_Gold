@@ -11,6 +11,63 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const BUILD = path.join(here, "..", "build");
 const SITE_URL = "https://laneuron.org";
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+const ORG_ID = `${SITE_URL}/#organization`;
+
+// Workshop pages that get "Course" structured data
+const COURSES = {
+  "/cyclic-steam-workshops": { mode: "Onsite", age: "3-14" },
+  "/thematic-workshops": { mode: "Onsite", age: "3-14" },
+  "/research-workshop": { mode: "Online", age: "13-18" },
+};
+
+const jsonLd = (obj) =>
+  `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+
+// Breadcrumb (Home › Page) for every page except the homepage, plus Course for workshops
+function schemaTags(route, lang, text, url) {
+  if (route === "/") return "";
+  const home = lang === "pl" ? `${SITE_URL}/pl` : `${SITE_URL}/`;
+  const name = text.title.split(" | ")[0].split(" – ")[0].trim();
+  let out = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: lang === "pl" ? "Strona główna" : "Home", item: home },
+      { "@type": "ListItem", position: 2, name, item: url },
+    ],
+  });
+  const c = COURSES[route];
+  if (c) {
+    out += jsonLd({
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name,
+      description: text.description,
+      url,
+      inLanguage: "en",
+      typicalAgeRange: c.age,
+      provider: { "@id": ORG_ID },
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        courseMode: c.mode,
+        ...(c.mode === "Onsite" && {
+          location: {
+            "@type": "Place",
+            name: "La Neuron – STEAM Academy",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "ul. Jana i Jędrzeja Śniadeckich 3",
+              postalCode: "31-531",
+              addressLocality: "Kraków",
+              addressCountry: "PL",
+            },
+          },
+        }),
+      },
+    });
+  }
+  return out;
+}
 
 // Read the page list from src/seo.js — the same file the app uses.
 // (Keep the line "export const SEO = {" in that file exactly as it is.)
@@ -84,7 +141,11 @@ for (const [route, page] of Object.entries(SEO)) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(
       out,
-      makePage(headTags({ ...text, url, enUrl, plUrl, noindex: page.noindex, lang }), lang)
+      makePage(
+        headTags({ ...text, url, enUrl, plUrl, noindex: page.noindex, lang }) +
+          (page.noindex ? "" : schemaTags(route, lang, text, url)),
+        lang
+      )
     );
     count++;
   }

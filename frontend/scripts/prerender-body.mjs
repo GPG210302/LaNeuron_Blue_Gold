@@ -118,9 +118,31 @@ async function main() {
       await new Promise((r) => setTimeout(r, 1500));
       const body = await page.$eval("#root", (el) => el.innerHTML);
       if (body.length < 500) throw new Error("page looked empty");
+
+      // FAQ pages: build FAQPage structured data from the questions on the page
+      const faqs = await page.$$eval('[data-testid^="faq-item-"]', (items) =>
+        items
+          .map((it) => ({
+            q: it.querySelector('[data-testid^="faq-toggle-"]')?.textContent.trim(),
+            a: it.querySelector('[id^="faq-answer-"]')?.textContent.trim(),
+          }))
+          .filter((x) => x.q && x.a)
+      );
+      const faqLd = faqs.length
+        ? `<script type="application/ld+json">${JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }).replace(/</g, "\\u003c")}</script>`
+        : "";
+
       const out = html
         .replace('<div id="root"></div>', `<div id="root" ${MARK}>${body}</div>`)
-        .replace("</head>", HEAD_SNIPPET + "</head>");
+        .replace("</head>", HEAD_SNIPPET + faqLd + "</head>");
       fs.writeFileSync(full, out);
       done++;
     } catch (e) {
