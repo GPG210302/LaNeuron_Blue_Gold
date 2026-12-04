@@ -64,7 +64,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build && node scripts/prerender-head.mjs",
+    "build": "craco build && node scripts/prerender-head.mjs && node scripts/prerender-body.mjs",
     "test": "vitest",
     "deploy": "yarn run build && wrangler deploy",
     "preview": "yarn run build && wrangler dev",
@@ -99,6 +99,7 @@
     "eslint-plugin-react-hooks": "5.2.0",
     "globals": "15.15.0",
     "postcss": "8.4.49",
+    "puppeteer": "^26.0.0",
     "tailwindcss": "3.4.17",
     "vitest": "^4.1.9",
     "wrangler": "^4.98.0"

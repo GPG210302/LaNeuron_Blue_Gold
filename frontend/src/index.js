@@ -13,7 +13,14 @@ const queryClient = new QueryClient({
   },
 });
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
+const rootEl = document.getElementById("root");
+// The build saves a ready-made copy of each page for search engines.
+// For visitors, clear it and let React draw the live page as before.
+if (rootEl.hasAttribute("data-prerendered")) {
+  rootEl.innerHTML = "";
+  rootEl.removeAttribute("data-prerendered");
+}
+const root = ReactDOM.createRoot(rootEl);
 root.render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>

@@ -141,6 +141,7 @@ export const Hero = () => {
                   <motion.path d="M2 9 C50 2, 150 2, 198 9" stroke="#1B2A63" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ delay: 0.85, duration: 0.7, ease: EXPO }} />
                 </motion.svg>
               </motion.span>
+              {" "}
               <span className="block mt-4 text-lg sm:text-xl font-bold tracking-normal leading-snug text-[#475569]">
                 {language === "pl"
                   ? "Warsztaty STEAM dla dzieci w wieku 3–14 lat w Krakowie"
