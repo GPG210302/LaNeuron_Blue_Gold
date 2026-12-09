@@ -16,7 +16,7 @@ export const SITE = {
   email: "admin@laneuron.org",
   location: "Kraków",
   venue: "ul. Śniadeckich 3, Kraków, Poland",
-  social: { facebook: "https://www.facebook.com/profile.php?id=61590731642982", instagram: "https://www.instagram.com/laneuron?igsh=MWxpOXRkdjh3bzBpbw==", linkedin: "https://www.linkedin.com/company/laneuron" }, // placeholders – to be added later
+    social: { facebook: "https://www.facebook.com/profile.php?id=61590731642982", instagram: "https://www.instagram.com/laneuron", linkedin: "https://www.linkedin.com/company/laneuron" },
 };
 
 export const NAV = [

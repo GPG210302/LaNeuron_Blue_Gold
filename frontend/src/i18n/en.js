@@ -711,7 +711,7 @@ export const en = {
           title: "Follow La Neuron online",
           desc: "Classroom moments, updates, and new announcements across our channels.",
           links: [
-            { label: "Facebook", href: "https://www.facebook.com/share/1KD4pL1rRG/", icon: "facebook" },
+            { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61590731642982", icon: "facebook" },
             { label: "LinkedIn", href: "https://www.linkedin.com/company/laneuron/", icon: "linkedin" },
             { label: "Instagram", href: "https://www.instagram.com/laneuron", icon: "instagram" },
           ],
