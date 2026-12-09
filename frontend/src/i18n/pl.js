@@ -338,6 +338,21 @@ export const pl = {
       answer:
         "Pełny zwrot środków przysługuje przy rezygnacji z wyprzedzeniem ponad 7 dni przed rozpoczęciem udziału w zajęciach. Rezygnacje złożone w ciągu 7 dni można przenieść na inny dostępny termin. W pilnych sytuacjach prosimy o bezpośredni kontakt.",
     },
+    {
+      question: "Czy moje dziecko musi już mówić po angielsku?",
+      answer:
+        "Nie. Zajęcia prowadzimy po angielsku, ale zapraszamy też dzieci, które dopiero uczą się języka. Polecenia są proste i obrazowe, dzieci pracują praktycznie z prawdziwymi materiałami, a w razie potrzeby pomagamy po polsku. Wiele rodzin wybiera La Neuron właśnie po to, by dziecko naturalnie rozwijało angielski podczas nauki przez eksperymenty.",
+    },
+    {
+      question: "Ile kosztują warsztaty?",
+      answer:
+        "Cena zależy od rodzaju warsztatów i grupy wiekowej, dlatego podajemy ją w odpowiedzi na zapytanie. Wyślij zapytanie przez formularz na naszej stronie – odpowiemy, podając dostępne grupy, terminy i ceny.",
+    },
+    {
+      question: "Czy rodzice mogą zostać na zajęciach dzieci w wieku 3–5 lat?",
+      answer:
+        "Tak. Zajęcia dla dzieci w wieku 3–5 lat trwają 90 minut, a rodzice mogą na nich zostać, jeśli oni lub dziecko tego chcą. W starszych grupach dzieci zazwyczaj uczestniczą samodzielnie.",
+    },
   ],
 
   footer: {

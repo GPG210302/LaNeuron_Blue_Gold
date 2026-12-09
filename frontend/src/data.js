@@ -241,4 +241,7 @@ export const FAQ = [
   { q: "Can siblings attend together?", a: "Yes. Siblings within the 3–14 age range are welcome in the same week. A sibling discount is available — mention this when registering." },
   { q: "What will my child bring home?", a: "Every child takes home a personalised science investigation notebook containing all their worksheets, hypotheses, results, and conclusions. Full-week participants also receive a completion certificate." },
   { q: "What is the cancellation policy?", a: "Full refund with more than 7 days' notice before the workshop week. Cancellations within 7 days can be transferred to another available week. Contact us directly for urgent situations." },
+  { q: "Does my child need to speak English already?", a: "No. Sessions are run in English, but children who are still learning English are welcome. Instructions are simple and visual, children work hands-on with real materials, and there is light support in Polish when a child needs it. Many families choose La Neuron so their child builds English naturally while doing science." },
+  { q: "How much do the workshops cost?", a: "Fees depend on the workshop and the age group, so we share them when you enquire. Send an enquiry through the form on our website and we will reply with the available groups, times and fees." },
+  { q: "Can parents stay during sessions for 3–5-year-olds?", a: "Yes. Sessions for 3–5-year-olds last 90 minutes, and parents are welcome to stay if they or their child prefer. For older groups, children usually take part on their own." },
 ];

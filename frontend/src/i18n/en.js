@@ -330,6 +330,21 @@ export const en = {
       answer:
         "Full refund with more than 7 days' notice before the workshop week. Cancellations within 7 days can be transferred to another available week. Contact us directly for urgent situations.",
     },
+    {
+      question: "Does my child need to speak English already?",
+      answer:
+        "No. Sessions are run in English, but children who are still learning English are welcome. Instructions are simple and visual, children work hands-on with real materials, and there is light support in Polish when a child needs it. Many families choose La Neuron so their child builds English naturally while doing science.",
+    },
+    {
+      question: "How much do the workshops cost?",
+      answer:
+        "Fees depend on the workshop and the age group, so we share them when you enquire. Send an enquiry through the form on our website and we will reply with the available groups, times and fees.",
+    },
+    {
+      question: "Can parents stay during sessions for 3–5-year-olds?",
+      answer:
+        "Yes. Sessions for 3–5-year-olds last 90 minutes, and parents are welcome to stay if they or their child prefer. For older groups, children usually take part on their own.",
+    },
   ],
 
   footer: {
