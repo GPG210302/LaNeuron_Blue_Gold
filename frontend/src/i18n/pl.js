@@ -686,21 +686,21 @@ export const pl = {
       sub: "Krótki przegląd ostatnich artykułów, pomysłów i aktualności z naszego świata nauki.",
       items: [
         {
-          type: "Artykuł na LinkedIn",
+          type: "Publikacja Schools in Poland",
           kicker: "Edukacja i praktyka",
           title: "Dlaczego praktyczna nauka w polskich szkołach nie zawsze działa tak, jak powinna",
           desc: "Krótki wstęp do refleksji o tym, że nauka przez działanie ma sens tylko wtedy, gdy prowadzi do prawdziwego myślenia, zadawania pytań i świadomego odkrywania, a nie tylko wykonywania kolejnych czynności.",
           href: "https://www.linkedin.com/pulse/why-hands-on-science-failing-polish-classrooms-priyadarshini-chu9f/?trackingId=K5pniaFkDB0CFZefsdx9xA%3D%3D",
-          cta: "Przeczytaj na LinkedIn",
+          cta: "Przeczytaj artykuł",
           external: true,
         },
         {
-          type: "Artykuł na LinkedIn",
+          type: "Publikacja Schools in Poland",
           kicker: "AI i edukacja",
           title: "Przyszłość uczenia się: dlaczego w erze AI ludzkie pytania są ważniejsze niż kiedykolwiek",
           desc: "Tekst o tym, dlaczego w świecie pełnym gotowych odpowiedzi najcenniejsze pozostają ciekawość, umiejętność zadawania pytań i samodzielne myślenie.",
           href: "https://www.linkedin.com/pulse/future-learning-why-ai-makes-human-inquiry-non-negotiable-upq5f/?trackingId=YdQHlq2nDPXwcSdL7WsWiQ%3D%3D",
-          cta: "Przeczytaj na LinkedIn",
+          cta: "Przeczytaj artykuł",
           external: true,
         },
         {
