@@ -85,7 +85,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0F172A] transition hover:-translate-y-0.5"
               >
-                <img src="/brand/google-64.png" alt="" aria-hidden="true" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
+                <img src="/brand/google-64.png" alt="Google" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                 {isPolish ? "Oceń nas w Google" : "Review us on Google"}
               </a>
 
@@ -95,7 +95,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/20"
               >
-                <img src="/brand/whatsapp.svg" alt="" aria-hidden="true" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
+                <img src="/brand/whatsapp.svg" alt="WhatsApp" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                 {isPolish ? "Napisz na WhatsApp" : "WhatsApp us"}
               </a>
 
