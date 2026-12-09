@@ -16,6 +16,16 @@ const content = {
     strapline: "Hands-on learning. Independent thinking. Real-world science.",
     heroText:
       "A weekly after-school workshop for children who love to experiment, build, question and discover. Small groups, real materials, and the space to work things out for themselves.",
+    glanceTitle: "At a glance",
+    glance: [
+      ["Who", "Children aged 3–14, taught in three groups: 3–5, 6–10 and 11–14"],
+      ["When", "Ages 6–10: Fridays, 90 minutes, starting 16:00 or 16:30. Ages 3–5 and 11–14: days and times agreed with parents after an enquiry"],
+      ["Where", "ul. Jana i Jędrzeja Śniadeckich 3, 31-531 Kraków"],
+      ["Language", "English, with Polish support"],
+      ["Group size", "Up to 10 children"],
+      ["Module", "15 weeks, ending with a certificate and a small prize"],
+      ["Fees", "On enquiry – they depend on the group"],
+    ],  
     heroButton: "Enquire about this workshop",
     jump: "Jump to section",
     jumpMix: "One session, many sciences",
@@ -159,6 +169,16 @@ const content = {
     strapline: "Nauka przez działanie. Samodzielne myślenie. Prawdziwa nauka.",
     heroText:
       "Cotygodniowe zajęcia popołudniowe dla dzieci, które lubią eksperymentować, budować, pytać i odkrywać. Małe grupy, prawdziwe materiały i przestrzeń, by dojść do rozwiązania samodzielnie.",
+    glanceTitle: "W skrócie",
+    glance: [
+      ["Dla kogo", "Dzieci w wieku 3–14 lat, w trzech grupach: 3–5, 6–10 i 11–14 lat"],
+      ["Kiedy", "Grupa 6–10 lat: piątki, 90 minut, początek o 16:00 lub 16:30. Grupy 3–5 i 11–14 lat: dni i godziny ustalamy z rodzicami po zapytaniu"],
+      ["Gdzie", "ul. Jana i Jędrzeja Śniadeckich 3, 31-531 Kraków"],
+      ["Język", "Angielski, z pomocą po polsku"],
+      ["Wielkość grupy", "Maksymalnie 10 dzieci"],
+      ["Moduł", "15 tygodni, na zakończenie certyfikat i mała nagroda"],
+      ["Cena", "Podajemy w odpowiedzi na zapytanie – zależy od grupy"],
+    ],
     heroButton: "Zapytaj o te zajęcia",
     jump: "Przejdź do sekcji",
     jumpMix: "Wiele dziedzin naraz",
@@ -412,7 +432,24 @@ const CyclicSteamWorkshops = () => {
             </Link>
           </div>
         </motion.div>
-
+        
+        {/* ── At a glance (short facts for parents, Google and AI answers) ── */}
+        <Reveal delay={0.05}>
+          <section aria-labelledby="glance-title" className="mt-8 ln-card p-5 sm:p-6">
+            <h2 id="glance-title" className="font-display text-lg font-extrabold text-[#1B2A63]">
+              {t.glanceTitle}
+            </h2>
+            <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {t.glance.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-xs font-mono font-bold uppercase tracking-wider text-[#1B2A63]">{label}</dt>
+                  <dd className="mt-0.5 text-sm leading-relaxed text-[#0F172A]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </Reveal>
+        
         {/* ── Jump nav ── */}
         <Reveal delay={0.08}>
           <nav aria-label={t.jump} className="mt-8 ln-card p-4 sm:p-5">
