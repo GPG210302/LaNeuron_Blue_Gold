@@ -8,7 +8,7 @@ export const SEO = {
     },
     pl: {
       title: "Zajęcia edukacyjne STEAM dla dzieci w Krakowie | La Neuron",
-      description: "PPraktyczne zajęcia STEAM po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Małe grupy, zajęcia prowadzi naukowiec z doktoratem.",
+      description: "Praktyczne zajęcia STEAM po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Małe grupy, zajęcia prowadzi naukowiec z doktoratem.",
     },
   },
   "/about": {
