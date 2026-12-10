@@ -3,17 +3,17 @@
 export const SEO = {
   "/": {
     en: {
-      title: "STEAM Workshops for Kids in Kraków (Ages 3–14) | La Neuron",
-      description: "Hands-on science, technology, engineering, art and maths workshops in English for children aged 3–14 in Kraków. Small groups, led by a PhD scientist.",
+      title: "La Neuron STEAM Academy Kraków – Science Workshops for Kids",
+      description: "Hands-on STEAM workshops in English for children aged 3–14 in Kraków – ideal for international and bilingual families. Small groups, led by a PhD scientist.",
     },
     pl: {
-      title: "Warsztaty STEAM dla dzieci w Krakowie (3–14 lat) | La Neuron",
+      title: "Zajęcia edukacyjne STEAM dla dzieci w Krakowie | La Neuron",
       description: "Praktyczne warsztaty z nauki, techniki, inżynierii, sztuki i matematyki po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Małe grupy, zajęcia prowadzi naukowiec z doktoratem.",
     },
   },
   "/about": {
     en: {
-      title: "About La Neuron – STEAM Academy in Kraków",
+      title: "About La Neuron – STEAM Academy for Kids in Kraków",
       description: "Meet La Neuron, a Kraków STEAM academy founded by Dr. Priyadarshini Gouthaman, where children learn to think like scientists through hands-on projects.",
     },
     pl: {
@@ -33,11 +33,11 @@ export const SEO = {
   },
   "/cyclic-steam-workshops": {
     en: {
-      title: "Cyclic STEAM Classes in English – Kraków | La Neuron",
+      title: "After-School STEAM Classes in English – Kraków | La Neuron",
       description: "Weekly STEAM workshops in English for children aged 3–14 in Kraków. Up to 10 children per group, 15-week modules and a certificate at the end.",
     },
     pl: {
-      title: "Cykliczne zajęcia STEAM po angielsku – Kraków | La Neuron",
+      title: "Zajęcia pozalekcyjne STEAM po angielsku – Kraków | La Neuron",
       description: "Cotygodniowe warsztaty STEAM po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Do 10 dzieci w grupie, 15-tygodniowe moduły i certyfikat na zakończenie.",
     },
   },
@@ -63,8 +63,8 @@ export const SEO = {
   },
   "/school-college-collaboration": {
     en: {
-      title: "Schools & Colleges – STEAM Workshops, Kraków | La Neuron",
-      description: "La Neuron runs hands-on STEAM workshops in English with schools and colleges in Kraków, as one-off events or regular sessions.",
+      title: "STEAM Workshops for Schools in Kraków | La Neuron",
+      description: "Hands-on STEAM workshops in English for international, bilingual and Polish schools in Kraków – as one-off events or regular weekly sessions.",
     },
     pl: {
       title: "Dla szkół – warsztaty STEAM w Krakowie | La Neuron",
