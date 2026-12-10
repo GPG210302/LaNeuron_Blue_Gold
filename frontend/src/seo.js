@@ -8,7 +8,7 @@ export const SEO = {
     },
     pl: {
       title: "Zajęcia edukacyjne STEAM dla dzieci w Krakowie | La Neuron",
-      description: "Praktyczne warsztaty z nauki, techniki, inżynierii, sztuki i matematyki po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Małe grupy, zajęcia prowadzi naukowiec z doktoratem.",
+      description: "PPraktyczne zajęcia STEAM po angielsku dla dzieci w wieku 3–14 lat w Krakowie. Małe grupy, zajęcia prowadzi naukowiec z doktoratem.",
     },
   },
   "/about": {
@@ -18,7 +18,7 @@ export const SEO = {
     },
     pl: {
       title: "O nas – La Neuron, akademia STEAM w Krakowie",
-      description: "Poznaj La Neuron – krakowską akademię STEAM założoną przez dr Priyadarshini Gouthaman, w której dzieci uczą się myśleć jak naukowcy podczas praktycznych projektów.",
+      description: "Poznaj La Neuron – krakowską akademię STEAM założoną przez dr Priyadarshini Gouthaman, gdzie dzieci uczą się myśleć jak naukowcy.",
     },
   },
   "/programmes": {
