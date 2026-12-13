@@ -147,4 +147,9 @@ export const SEO = {
     en: { title: "Feedback | La Neuron", description: "Share your feedback with La Neuron." },
     pl: { title: "Opinie | La Neuron", description: "Podziel się swoją opinią z La Neuron." },
   },
+  "/pricingtempgg": {
+    noindex: true,
+    en: { title: "Pricing | La Neuron", description: "Prices for La Neuron STEAM workshops for families and schools in Kraków." },
+    pl: { title: "Cennik | La Neuron", description: "Cennik warsztatów STEAM La Neuron dla rodzin i szkół w Krakowie." },
+  },
 };

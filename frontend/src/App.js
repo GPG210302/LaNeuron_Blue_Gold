@@ -11,6 +11,7 @@ import Gallery from "@/pages/Gallery";
 import Documents from "@/pages/Documents";
 import Connect from "@/pages/Connect";
 import Feedback from "@/pages/Feedback";
+import PricingTemp from "@/pages/PricingTemp";
 
 import { About } from "@/components/sections/About";
 import { WhatIsSteam } from "@/components/sections/WhatIsSteam";
@@ -42,6 +43,7 @@ const PAGES = [
   ["c", <Connect />],
   ["register", <Register />],
   ["faq", <Faq />],
+  ["pricingtempgg", <PricingTemp />],
 ];
 
 function App() {
