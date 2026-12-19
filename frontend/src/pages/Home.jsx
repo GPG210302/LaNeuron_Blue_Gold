@@ -4,7 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Quote, Star, ArrowUpRight, Faceb
 import { useEffect, useMemo, useState } from "react";
 import { Hero } from "../components/sections/Hero";
 import { useData } from "../i18n/useData";
-import { AmphitheaterReviews } from "../components/sections/AmphitheaterReviews";
+import { ReviewsWall } from "../components/sections/ReviewsWall";
 
 
 const EXPO = [0.22, 1, 0.36, 1];
@@ -358,7 +358,7 @@ export default function Home() {
       <Hero />
       <WhyParentsSection data={home?.whyParents} />
       <EnrollingNowSection data={home?.enrollingNow} />
-      <AmphitheaterReviews featuredReview={home?.featuredReview} />
+      <ReviewsWall heading={home?.featuredReview} />
       <LatestSection data={home?.latest} />
     </>
   );
