@@ -4,7 +4,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "@/i18n/router";
 import { useLanguage, stripLang } from "../i18n/LanguageContext";
 import { useData } from "../i18n/useData";
-import logo from "../assets/logo-header.webp";
+import { LogoLoop } from "./LogoLoop";
 
 const slug = (path) =>
   path === "/" ? "home" : path.replace(/\s+/g, "-").slice(1).toLowerCase();
@@ -201,9 +201,8 @@ export const Navbar = () => {
           data-testid="logo"
           className="flex items-center shrink-0"
         >
-          <img
-            src={logo}
-            alt="La Neuron – STEAM Academy"
+          <LogoLoop
+            big={big}
             className={`w-auto transition-all duration-300 ${
               big ? "h-24 sm:h-[200px]" : "h-12 sm:h-16"
             }`}
