@@ -5,14 +5,14 @@ import logoMov from "../assets/laneuron-logo-3d.mov"; // Safari, iPhone, iPad
 import logoAnim from "../assets/laneuron-logo-3d-backup.webp"; // backup if a video is refused
 
 // ----- Settings you can change -----
-const FIRST_DELAY = 2000; // wait before the first spin (milliseconds)
 const REST_TIME = 5000; // still logo between spins (milliseconds)
 const ZOOM_BIG = 1.18; // zoom on the large Home page logo
 const ZOOM_SMALL = 1.08; // zoom on the small menu bar logo
 // -----------------------------------
 
 const SPIN_TIME = 7000; // length of the animation itself
-const PLAY_TIMEOUT = 4000; // give up on a video that never starts
+const SKIP_START = 0.5; // skip the nearly still opening of the video (seconds)
+const PLAY_TIMEOUT = 2500; // give up on a video that never starts
 
 const overlayStyle = (playing) => ({
   position: "absolute",
@@ -32,6 +32,30 @@ const loadBlob = async (path, type) => {
   return new Blob([await res.arrayBuffer()], { type });
 };
 
+const isApple = () => /apple/i.test(navigator.vendor || "");
+
+const mustStayStill = () =>
+  navigator.webdriver ||
+  Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
+// Download the video once and share it between pages.
+let videoPromise = null;
+const getVideo = () => {
+  if (!videoPromise) {
+    videoPromise = loadBlob(
+      isApple() ? logoMov : logoWebm,
+      isApple() ? "video/quicktime" : "video/webm"
+    );
+    videoPromise.catch(() => {
+      videoPromise = null; // allow another try later
+    });
+  }
+  return videoPromise;
+};
+
+// Start downloading at once, before the page has finished drawing.
+if (typeof window !== "undefined" && !mustStayStill()) getVideo();
+
 export const LogoLoop = ({ big, className = "" }) => {
   const videoRef = useRef(null);
   const [videoUrl, setVideoUrl] = useState(null);
@@ -41,41 +65,35 @@ export const LogoLoop = ({ big, className = "" }) => {
   const [note, setNote] = useState("starting");
   const [showNote, setShowNote] = useState(false);
 
-  // 1. Load the right video quietly, after the page is up.
+  // 1. Pick up the video as soon as it has arrived.
   useEffect(() => {
     // Keep the still logo for the build's page snapshots.
     if (navigator.webdriver) return undefined;
     setShowNote(window.location.search.includes("logotest"));
 
     // Respect visitors who have "Reduce motion" switched on.
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    if (mustStayStill()) {
       setNote("still: Reduce Motion is ON");
       return undefined;
     }
 
     let cancelled = false;
     let url;
-    const isApple = /apple/i.test(navigator.vendor || "");
 
-    const timer = setTimeout(async () => {
-      try {
-        const blob = await loadBlob(
-          isApple ? logoMov : logoWebm,
-          isApple ? "video/quicktime" : "video/webm"
-        );
+    getVideo()
+      .then((blob) => {
         if (cancelled) return;
         url = URL.createObjectURL(blob);
         setVideoUrl(url);
-      } catch (err) {
+      })
+      .catch((err) => {
         if (cancelled) return;
         setNote(`backup: video load: ${err.message}`);
         setUseBackup(true);
-      }
-    }, FIRST_DELAY);
+      });
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
       if (url) URL.revokeObjectURL(url);
     };
   }, []);
@@ -104,7 +122,7 @@ export const LogoLoop = ({ big, className = "" }) => {
       }
       let giveUp;
       try {
-        video.currentTime = 0;
+        video.currentTime = SKIP_START;
         await Promise.race([
           video.play(),
           new Promise((_, reject) => {
